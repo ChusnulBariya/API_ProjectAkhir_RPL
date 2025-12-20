@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Supplier;
 use Illuminate\Http\Request;
 
@@ -15,7 +16,11 @@ class SupplierController extends Controller
     {
         $data = $request->validate([
             'name'    => 'required|string|max:35',
-            'phone'   => 'required|numeric|string|max:20',
+            'phone' => [
+                'required',
+                'string',
+                'regex:/^(0)[0-9]{9,13}$/',
+            ],
             'address' => 'required|string',
         ]);
 
@@ -33,7 +38,11 @@ class SupplierController extends Controller
     {
         $data = $request->validate([
             'name'    => 'required|string|max:35',
-            'phone'   => 'required|string|max:20',
+            'phone' => [
+                'required',
+                'string',
+                'regex:/^(0)[0-9]{9,13}$/',
+            ],
             'address' => 'required|string',
         ]);
 

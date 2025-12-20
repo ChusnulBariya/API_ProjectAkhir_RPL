@@ -14,7 +14,7 @@ class VehicleController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'plate_number' => 'required|string|max:9|unique:vehicles,plate_number',
+            'plate_number' => 'required|string||min:5|max:11|unique:vehicles,plate_number',
             'brand'        => 'required|string|max:15',
             'model'        => 'required|string|max:25',
             'year'  => 'required|digits:4|integer|min:1980|max:2027',
@@ -34,7 +34,7 @@ class VehicleController extends Controller
     public function update(Request $request, Vehicle $vehicle)
     {
         $data = $request->validate([
-            'plate_number' => 'required|string|max:9|unique:vehicles,plate_number,' . $vehicle->id,
+            'plate_number' => 'required|string|min:5|max:11|unique:vehicles,plate_number,' . $vehicle->id,
             'brand'        => 'required|string|max:15',
             'model'        => 'required|string|max:25',
             'year'  => 'required|digits:4|integer|min:1980|max:2027',
